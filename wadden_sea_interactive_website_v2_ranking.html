@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wadden Sea Interactive Quiz v2</title>
+<style>
+:root{--bg:#07111d;--panel:#132236;--card:#182944;--accent:#ffe066;--good:#27c57a;--bad:#ff6b6b;--text:#eef6ff;--muted:#b9d2ea}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#07111d,#0c2946);color:var(--text);min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.hero,.panel{background:rgba(19,34,54,.92);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.hero{padding:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,4rem);margin:0 0 10px;font-weight:900;line-height:1.05}.hero p{color:var(--muted);font-size:1rem;line-height:1.6;margin:0 0 12px}
+.badge{display:inline-block;background:rgba(255,224,102,.15);color:var(--accent);border:1px solid rgba(255,224,102,.25);padding:7px 12px;border-radius:999px;font-size:.85rem;margin:0 8px 8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.statrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}.stat .n{font-size:1.6rem;font-weight:900;color:var(--accent)}.stat .l{color:var(--muted);font-size:.9rem;line-height:1.35}
+.panel{padding:18px}
+.panel h2{margin:0 0 10px;font-size:1.25rem}
+.fact{padding:12px 14px;border-left:4px solid var(--accent);background:rgba(255,255,255,.05);border-radius:12px;margin:8px 0;color:var(--muted);line-height:1.5}
+.quiztop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.progress{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7bdff2);transition:width .3s}
+.question{font-size:1.15rem;font-weight:800;line-height:1.5;margin:14px 0}
+.answers{display:grid;gap:10px}.btn{width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;font-size:1rem;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px);background:#223758}.btn.correct{background:rgba(39,197,122,.18);border-color:rgba(39,197,122,.5)}.btn.wrong{background:rgba(255,107,107,.15);border-color:rgba(255,107,107,.5)}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:16px;display:none;line-height:1.6}.feedback.good{display:block;background:rgba(39,197,122,.12);border:1px solid rgba(39,197,122,.35)}.feedback.bad{display:block;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35)}
+.controls{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap}.primary,.secondary{border:none;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}.primary{background:var(--accent);color:#1f2937}.secondary{background:#233752;color:var(--text);border:1px solid rgba(255,255,255,.12)}
+.hidden{display:none}.small{font-size:.88rem;color:var(--muted)}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.namebox input{flex:1;min-width:220px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0f1e31;color:#fff;font-size:1rem}
+.tablewrap{overflow:auto;margin-top:12px}.leader{width:100%;border-collapse:collapse}.leader th,.leader td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}.leader th{color:var(--accent)}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge">English interactive website</span>
+      <span class="badge">Wadden Sea</span>
+      <span class="badge">10-question quiz</span>
+      <h1>The Wadden Sea</h1>
+      <p>Learn about the Wadden Sea and then test yourself. At the end, enter your name and the site will build a ranking list based on the quiz score and time.</p>
+      <div class="statrow">
+        <div class="stat"><div class="n">3</div><div class="l">countries: the Netherlands, Germany, Denmark</div></div>
+        <div class="stat"><div class="n">12 million</div><div class="l">birds stop here each year</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Quick facts</h2>
+      <div class="fact">Largest unbroken intertidal sand and mud flat system in the world. [web:32]</div>
+      <div class="fact">One of the most important areas for migratory birds and marine mammals. [web:88][web:36]</div>
+      <div class="fact">Climate change and sea-level rise are major long-term threats. [web:88][web:92]</div>
+    </div>
+  </section>
+  <section class="grid2">
+    <div class="panel">
+      <h2>Learn first</h2>
+      <div class="fact">Habitats include mudflats, salt marshes, sea-grass meadows, estuaries, beaches, dunes and sandbars. [web:88][web:83]</div>
+      <div class="fact">The area is protected by trilateral cooperation between Denmark, Germany and the Netherlands. [web:91][web:63]</div>
+      <div class="fact">It is a UNESCO World Heritage Site because of outstanding ecological processes and biodiversity. [web:32][web:91]</div>
+    </div>
+    <div class="panel">
+      <div class="quiztop"><h2 style="margin:0">Quiz</h2><div class="small" id="scoreLabel">Score: 0 / 0</div></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div id="quizArea"></div>
+      <div class="controls">
+        <button class="secondary" id="restartBtn" onclick="restart()">Restart</button>
+        <button class="primary hidden" id="nextBtn" onclick="nextQ()">Next question</button>
+      </div>
+      <div id="resultBox" class="feedback"></div>
+    </div>
+  </section>
+  <section class="grid2">
+    <div class="panel">
+      <h2>Submit your name</h2>
+      <div class="namebox">
+        <input id="nameInput" placeholder="Enter your name" maxlength="30" />
+        <button class="primary" onclick="submitName()">Add to ranking</button>
+      </div>
+      <p class="small">Your ranking is based on score first, then time spent. The faster high score ranks above slower high score.</p>
+    </div>
+    <div class="panel">
+      <h2>Ranking list</h2>
+      <div class="tablewrap"><table class="leader"><thead><tr><th>#</th><th>Name</th><th>Score</th><th>Time</th></tr></thead><tbody id="leaderBody"></tbody></table></div>
+    </div>
+  </section>
+</div>
+<script>
+const qs=[
+{q:'Where is the Wadden Sea located?',a:['In the North Sea along the Netherlands, Germany, and Denmark.','In the Baltic Sea between Sweden and Finland.','In the Mediterranean near Spain.'],c:0,e:'Correct! The Wadden Sea lies along the North Sea coast of the Netherlands, Germany, and Denmark. [web:32]'},
+{q:'What is the Wadden Sea famous for?',a:['Being the largest unbroken system of intertidal sand and mud flats in the world.','Having the deepest water in Europe.','Being a tropical coral reef.'],c:0,e:'Correct! UNESCO describes it as the largest unbroken intertidal sand and mud flat system in the world. [web:32]'},
+{q:'Which species are typical for the Wadden Sea?',a:['Harbour seals, harbour porpoises, and migratory birds.','Penguins and polar bears.','Elephants and giraffes.'],c:0,e:'Correct! Seals, porpoises and migratory birds are typical animals of the Wadden Sea. [web:88][web:36]'},
+{q:'What habitats are found there?',a:['Mudflats, salt marshes, sea-grass meadows and dunes.','Rainforest, savanna and desert.','Volcanic lava fields.'],c:0,e:'Correct! The Wadden Sea contains mudflats, salt marshes, sea-grass meadows, estuaries, beaches, dunes and sandbars. [web:88][web:83]'},
+{q:'How many birds stop in the Wadden Sea each year?',a:['About 12 million.','About 12 thousand.','About 120 million every month.'],c:0,e:'Correct! About 12 million migratory birds pass through or stop in the area each year. [web:88][web:36]'},
+{q:'What is a major long-term threat?',a:['Sea-level rise caused by climate change.','Earthquakes.','Meteor strikes.'],c:0,e:'Correct! Sea-level rise from climate change is one of the greatest long-term threats. [web:88][web:92]'},
+{q:'Why is cooperation important?',a:['Because the ecosystem is shared by three countries.','Because only one country owns it.','Because it is an indoor museum.'],c:0,e:'Correct! The Wadden Sea is shared by the Netherlands, Germany and Denmark, so protection must be coordinated. [web:91][web:63]'},
+{q:'What helps protect wildlife from disturbance?',a:['Visitor management and guided paths.','More loud music on the beach.','Building more roads through the mudflats.'],c:0,e:'Correct! Visitor management and guidance help reduce disturbance. [web:92][web:91]'},
+{q:'Why is it a UNESCO World Heritage Site?',a:['Because of its outstanding ecological processes and biodiversity.','Because of its shopping malls.','Because it is a ski area.'],c:0,e:'Correct! UNESCO recognizes its ecological processes and biodiversity. [web:32][web:91]'},
+{q:'What should people do to help the Wadden Sea?',a:['Reduce pollution and respect protected areas.','Leave all trash on the beach.','Feed wild seals by hand.'],c:0,e:'Correct! Reducing pollution and respecting nature are important ways to help. [web:92][web:63]'}
+];
+let i=0, score=0, answered=false, start=Date.now(), entries=[];
+function render(){
+ answered=false;
+ const q=qs[i];
+ document.getElementById('scoreLabel').textContent=`Score: ${score} / ${i}`;
+ document.getElementById('bar').style.width=`${(i/qs.length)*100}%`;
+ document.getElementById('resultBox').style.display='none';
+ document.getElementById('nextBtn').classList.add('hidden');
+ document.getElementById('nextBtn').textContent='Next question';
+ document.getElementById('quizArea').innerHTML=`<div class="question">${i+1}. ${q.q}</div><div class="answers">${q.a.map((x,idx)=>`<button class='btn' onclick='pick(${idx})'>${x}</button>`).join('')}</div>`;
+}
+function pick(idx){
+ if(answered) return; answered=true;
+ const q=qs[i], buttons=[...document.querySelectorAll('.btn')];
+ buttons.forEach((b,ii)=>{if(ii===q.c)b.classList.add('correct'); else if(ii===idx)b.classList.add('wrong'); b.disabled=true;});
+ const good=idx===q.c; if(good) score++;
+ const box=document.getElementById('resultBox'); box.style.display='block'; box.className='feedback '+(good?'good':'bad'); box.innerHTML=(good?'✅ ':'❌ ') + q.e;
+ document.getElementById('scoreLabel').textContent=`Score: ${score} / ${i+1}`;
+ document.getElementById('nextBtn').classList.remove('hidden');
+ if(i===qs.length-1) document.getElementById('nextBtn').textContent='Finish';
+}
+function nextQ(){ if(i<qs.length-1){i++; render();} else finish(); }
+function finish(){
+ const elapsed=Math.max(1, Math.round((Date.now()-start)/1000));
+ document.getElementById('bar').style.width='100%';
+ document.getElementById('quizArea').innerHTML=`<div class='question'>Quiz finished</div><p class='small'>You scored <b>${score} / ${qs.length}</b>. Enter your name below to join the ranking list.</p><p class='small'>Your time: <b>${elapsed}s</b></p>`;
+ document.getElementById('resultBox').style.display='none';
+ document.getElementById('nextBtn').classList.add('hidden');
+ window.finalScore=score; window.finalTime=elapsed;
+}
+function restart(){i=0; score=0; answered=false; start=Date.now(); render();}
+function submitName(){
+ const n=document.getElementById('nameInput').value.trim();
+ if(!n || typeof window.finalScore==='undefined') return;
+ entries.push({name:n, score:window.finalScore, time:window.finalTime});
+ entries.sort((a,b)=> (b.score-a.score) || (a.time-b.time) || a.name.localeCompare(b.name));
+ document.getElementById('nameInput').value='';
+ renderLeaderboard();
+}
+function renderLeaderboard(){
+ const body=document.getElementById('leaderBody');
+ body.innerHTML=entries.map((e,idx)=>`<tr><td>${idx+1}</td><td>${e.name}</td><td>${e.score}/${qs.length}</td><td>${e.time}s</td></tr>`).join('') || `<tr><td colspan='4' class='small'>No entries yet.</td></tr>`;
+}
+render(); renderLeaderboard();
+</script>
+</body>
+</html>
